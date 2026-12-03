@@ -1,29 +1,49 @@
-# Customtkinter-powers-store
-<h1 align="center">🛒 Tienda de Poderes - CustomTkinter</h1>
+# 🛒 Tienda de poderes
 
-<p align="center">
-  Aplicación de escritorio moderna desarrollada en Python utilizando <b>CustomTkinter</b> y <b>Pillow</b>, que simula una tienda interactiva con gestión de saldo en tiempo real, reloj dinámico y ventanas de confirmación independientes.
-</p>
+Tienda de escritorio en Python y CustomTkinter donde se compran poderes con un saldo virtual.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-  <img src="https://img.shields.io/badge/CustomTkinter-00599C?style=for-the-badge&logo=python&logoColor=white" alt="CustomTkinter"/>
-  <img src="https://img.shields.io/badge/Pillow-328F33?style=for-the-badge&logo=python&logoColor=white" alt="Pillow"/>
-</p>
+## Características
 
----
+- Tres poderes con confirmación de compra.
+- Saldo e historial de compras guardados en SQLite.
+- Compra y descuento en una sola transacción.
+- Reloj en formato de 12 horas.
 
-## ✨ Características Principales
+## Instalación
 
-- 🕒 **Reloj en Tiempo Real:** Incorpora un temporizador dinámico en formato de 12 horas (AM/PM) en la barra superior con la libreria time.
-- 💰 **Gestión de Saldo Reactiva:** Control de dinero disponible con alertas visuales temporales en caso de fondos insuficientes.
-- 🪟 **Ventanas Secundarias Seguras (`CTkToplevel`):** Sistema de confirmación de compra modal que evita múltiples instancias abiertas simultáneamente y gestiona el foco de la aplicación.
-- 🎨 **Interfaz Moderna:** Diseño responsivo estructurado con marcos personalizados, tipografías institucionales y soporte nativo para imágenes mediante la libreria de `Pillow`.
+```bash
+git clone https://github.com/IamNotReal12/customtkinter-powers-store.git
+cd customtkinter-powers-store
+python -m venv .venv
+# Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
+pip install -r requirements.txt
+```
 
----
+## Ejecución
 
-## 🛠️ Requisitos e Instalación
+```bash
+python TiendaPOO.py
+```
 
-1. **Asegúrate de tener Python instalado y descarga las dependencias necesarias:**
-   ```bash
-   pip install customtkinter pillow
+La base de datos `tienda.db` se crea con 100$. Bórrala para reiniciar el saldo.
+
+Las imágenes `Fuerza.png`, `Resistencia.png` y `Regeneracion.png` son opcionales: si faltan, la tienda abre sin ellas.
+
+## Consulta de ejemplo
+
+```sql
+SELECT poder, COUNT(*) AS veces, SUM(precio) AS gastado
+FROM compras
+GROUP BY poder;
+```
+
+## Pruebas
+
+```bash
+pip install pytest
+python -m pytest
+```
+
+## Licencia
+
+[MIT](LICENSE)
