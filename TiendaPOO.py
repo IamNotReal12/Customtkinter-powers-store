@@ -2,13 +2,18 @@ import customtkinter as kc
 from time import strftime
 from PIL import Image
 
+from database import BaseDatos
+
+PRECIO = 10
+
 
 class VentanaSecundaria(kc.CTkToplevel):
 
-    def __init__(self, parent):
+    def __init__(self, parent, poder):
         super().__init__(parent)
 
         self.tienda = parent
+        self.poder = poder
 
         self.geometry("300x200")
         self.attributes("-topmost", True)
@@ -40,8 +45,8 @@ class VentanaSecundaria(kc.CTkToplevel):
 
         
 
-        if self.tienda.Dinero >= 10:
-            self.tienda.Dinero -= 10
+        if self.tienda.db.comprar(self.poder, PRECIO):
+            self.tienda.Dinero = self.tienda.db.saldo()
             self.tienda.labelDinero.configure(text=f"Saldo: {self.tienda.Dinero}$")
             print("Compra realizada con éxito")
         else:
@@ -56,7 +61,8 @@ class Tienda(kc.CTk):
 
     def __init__(self):
         super().__init__()
-        self.Dinero = 100
+        self.db = BaseDatos("tienda.db")
+        self.Dinero = self.db.saldo()
         self.ventana_abierta = None
 
         try:
@@ -165,7 +171,7 @@ class Tienda(kc.CTk):
             font=self.fuente_botones,
             width=100,
             height=30,
-            command=self.VSecu,
+            command=lambda: self.VSecu("Super Fuerza"),
         )
         self.BotonComprar.grid(row=2, column=1, sticky="w", padx=10, pady=(0, 15))
 
@@ -202,7 +208,7 @@ class Tienda(kc.CTk):
             font=self.fuente_botones,
             width=100,
             height=30,
-            command=self.VSecu,
+            command=lambda: self.VSecu("Super Resistencia"),
         )
         self.BotonComprar2.grid(row=2, column=1, sticky="w", padx=10, pady=(0, 15))
 
@@ -239,7 +245,7 @@ class Tienda(kc.CTk):
             font=self.fuente_botones,
             width=100,
             height=30,
-            command=self.VSecu,
+            command=lambda: self.VSecu("Regeneración Divina"),
         )
         self.BotonComprar3.grid(row=2, column=1, sticky="w", padx=10, pady=(0, 15))
         
@@ -255,10 +261,10 @@ class Tienda(kc.CTk):
         self.LabelTiempo.configure(text=TiempoText_12h)
         self.LabelTiempo.after(1000, self.Tiempo)
 
-    def VSecu(self):
+    def VSecu(self, poder):
 
         if self.ventana_abierta is None or not self.ventana_abierta.winfo_exists():
-            self.ventana_abierta = VentanaSecundaria(self)
+            self.ventana_abierta = VentanaSecundaria(self, poder)
         else:
 
             self.ventana_abierta.focus()
